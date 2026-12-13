@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {test}=require("node:test");
+const {coffees,roasts,recipe,diagnose}=require("./app.js");
+const make=(c=0,r=3,f="p",d=14,s="normal",x=2)=>recipe(coffees,roasts,c,r,f,d,s,x);
+test("Turquino de referencia",()=>{const r=make();assert.deepEqual([r.temp,r.pre,r.target],[93,5,28])});
+test("Cafecito oscuro",()=>assert.equal(make(7,1).target,25.2));
+test("Tueste real prevalece",()=>assert.equal(make(0,1).temp,91));
+test("Preinfusión según filtro",()=>{assert.equal(make(18,5,"np").pre,8);assert.equal(make(18,5,"p").pre,5)});
+test("Ratio personalizado",()=>assert.equal(make(0,3,"p",18,"custom",2.5).target,45));
+test("Validación",()=>{assert.equal(make(0,3,"p",0),null);assert.equal(make(0,3,"p",14,"custom",0),null);assert.equal(make(999),null)});
+test("Diagnóstico",()=>{assert.match(diagnose(make(),28,30,"sour").advice,/30.8/);assert.match(diagnose(make(),28,30,"bitter").advice,/25.2/);assert.equal(diagnose(make(),0,30,"balanced"),null)});
+test("Combinaciones completas",()=>{for(let i=0;i<coffees.length;i++)for(let j=0;j<roasts.length;j++)for(const f of ["p","np"])for(const s of ["short","normal","long","custom"]){const r=make(i,j,f,14,s,2);assert.ok(r);assert.ok(r.temp>=90&&r.temp<=95);assert.ok(r.pre>=1&&r.pre<=10);assert.ok(Number.isFinite(r.target))}});
