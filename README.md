@@ -2,23 +2,36 @@
 
 Manual interactivo de espresso para la HiBREW H10A: café cubano, Turquino, recetas por tueste y origen, controles de la máquina y calculadora de extracción.
 
-## Uso local
+## Requisitos de desarrollo
 
-Abrir `index.html` o servir la carpeta:
+Node.js 22+ y npm. No hay backend ni dependencias de terceros.
 
-```bash
-python3 -m http.server 8000
-```
-
-Visitar http://localhost:8000. La web no necesita backend, dependencias npm ni servicios de terceros.
-
-## Verificación
-
-Con Node.js 18 o posterior:
+## Instalación, verificación y build
 
 ```bash
-node --check app.js
-node --test app.test.cjs
+npm ci
+npm run check
+npm test
+npm run build
 ```
+
+El build recrea `dist/` con `index.html`, `styles.css`, `app.js` y `LICENSE`. Se copia el contenido estático sin transpilación ni minificación: no son necesarias para esta aplicación. `dist/` es un artefacto generado y no se versiona.
+
+## Vista previa
+
+Abrir `dist/index.html` o servir la salida (Python es opcional, solo para vista previa):
+
+```bash
+python3 -m http.server 8000 --directory dist
+```
+
+Visitar http://localhost:8000.
+
+## Hosting estático
+
+- Comando de instalación: `npm ci`.
+- Comando de build: `npm run build`.
+- Directorio de publicación: `dist`.
+- Framework: ninguno. No se requiere proceso Node en producción, API, variables de entorno ni configuración SPA.
 
 Consultar `AGENTS.md` para Gitflow, seguimiento de issues y criterios de calidad. Las recetas son orientativas; la documentación de referencia se enlaza en el manual.

@@ -1,0 +1,13 @@
+{
+  "name": "cafecito",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "check": "node --check app.js && node --check scripts/build.cjs",
+    "test": "node --test app.test.cjs",
+    "build": "node scripts/build.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
