@@ -34,7 +34,7 @@ function bind(){
   current=recipe(coffees,roasts,num("coffee"),num("roast"),$("filter").value,num("dose"),$("style").value,num("custom"));
   $("result").replaceChildren();$("copy").disabled=!current;$("copy-status").textContent="";$("copy-fallback").hidden=true;
   if(!current){$("result").textContent="Introduce una dosis de 8–20 g y, si procede, un ratio de 1–3,5.";renderDiagnosis();return}
-  for(const [label,value] of [["Temperatura",current.temp+" °C"],["Preinfusión",current.pre+" s"],["Ratio","1:"+fmt(current.ratio)],["En taza",fmt(current.target)+" g"],["Tiempo",current.time],["Molienda",current.grind]]){
+  for(const [label,value] of [["Espresso en taza",fmt(current.target)+" g"],["Ratio","1:"+fmt(current.ratio)],["Temperatura",current.temp+" °C"],["Preinfusión",current.pre+" s"],["Tiempo",current.time],["Molienda",current.grind]]){
     const div=document.createElement("div");div.className="metric";const l=document.createElement("small"),v=document.createElement("strong");l.textContent=label;v.textContent=value;div.append(l,v);$("result").append(div);
   }renderDiagnosis();
  }
