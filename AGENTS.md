@@ -26,7 +26,7 @@ Web en castellano dedicada al espresso y la HiBREW H10A, con énfasis en el caf�
 ## Calidad
 
 - Mantener la web accesible con teclado, HTML semántico, etiquetas de formularios, contraste suficiente, tablas desplazables y diseño móvil/escritorio.
-- No inventar datos del fabricante. Verificar los controles y especificaciones con el manual y enlazar las fuentes; distinguir recetas heurísticas de mediciones. Tueste real prevalece sobre origen o marca.
+- Diseño glass sobrio, inspirado en interfaces Apple, con fichas descriptivas, ilustraciones reconocibles y avisos en banners o notificaciones discretas; evitar retículas rígidas. Café cubano de especialidad por lote, clasificación y tueste, sin catálogos de marcas comerciales ni preparaciones confundidas con tipos de grano. No inventar datos del fabricante. Verificar los controles y especificaciones con el manual y enlazar las fuentes; distinguir recetas heurísticas de mediciones. Tueste real prevalece sobre origen o marca.
 - Validar números y límites; no confundir ml programados con g de bebida. Los 20 bar nominales no son un objetivo. No recomendar azúcar en el portafiltro.
 - Antes de entregar, ejecutar `npm ci`, `npm run check`, `npm test` y `npm run build`; comprobar navegación, controles, actualización de resultados, copia y diagnóstico en móvil y escritorio si existe navegador. Registrar resultados y limitaciones en la issue.
 - Servir localmente la salida con `python3 -m http.server 8000 --directory dist`. Publicar solo dist/ cuando exista autorización. Mantener dist/ y node_modules/ fuera de Git; conservar package-lock.json. No exigir instalación para consultar el manual.
