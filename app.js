@@ -46,6 +46,6 @@ function bind(){
    try{await navigator.clipboard.writeText(value);$("copy-status").textContent="Receta copiada."}catch{$("copy-fallback").hidden=false;$("copy-fallback").value=value;$("copy-fallback").focus();$("copy-fallback").select();$("copy-status").textContent="Selecciona y copia manualmente la receta."}
  });
  $("reset").addEventListener("click",()=>document.querySelectorAll(".prep").forEach(el=>{el.checked=false}));
- $("roast").value=String(coffees[0][2]);render();
+ $("roast").value=String(coffees[num("coffee")][2]);render();
 }
 if(typeof module!=="undefined"&&module.exports){module.exports={roasts,coffees,recipe,diagnose};}else{bind();}
