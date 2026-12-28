@@ -34,4 +34,8 @@ Visitar http://localhost:8000.
 - Directorio de publicación: `dist`.
 - Framework: ninguno. No se requiere proceso Node en producción, API, variables de entorno ni configuración SPA.
 
+### Vercel
+
+`vercel.json` fija los valores anteriores, así que al importar el repositorio no hay que configurar el build ni variables de entorno. La rama de producción es `main`; las demás ramas generan despliegues de vista previa.
+
 Consultar `AGENTS.md` para Gitflow, seguimiento de issues y criterios de calidad. Las recetas son orientativas; la documentación de referencia se enlaza en el manual.
